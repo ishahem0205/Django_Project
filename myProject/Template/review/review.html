@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block body %}
+
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+table {
+  font-family: Arial, Helvetica, sans-serif;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+td, th {
+  border: 1px solid #ddd;
+  padding: 8px;
+}
+
+tr:nth-child(even){background-color: #f2f2f2;}
+
+tr:hover {background-color: #ddd;}
+
+th {
+  padding-top: 12px;
+  padding-bottom: 12px;
+  text-align: left;
+  background-color: #04AA6D;
+  color: white;
+}
+</style>
+</head>
+<body>
+
+
+<h1>Review Table</h1>
+<h1><a href="{% url 'addreview' %}">Add Review</a></h1>
+<table>
+  <tr>
+    <th>Image</th>
+    <th>Title</th>
+    <th>Content</th>
+    <th>Rating</th>
+    <th>Created_at</th>
+    <th>Actions</th>
+  </tr>
+
+{% for i in reviews %}
+  <tr>
+    <td>
+      {% if i.img %}
+      <img src="{{ i.img.url }}" height='70px' alt='pricture'>
+      {% else %}
+      <img src="default/default.jpg" height='70px' alt='pricture'>
+      {% endif %}
+    </td>
+    <td>{{i.title}}</td>
+    <td>{{i.content}}</td>
+    <td>{{i.rating}}</td>
+    <td>{{i.created_at}}</td>
+    <td>
+      <a href="{% url 'editreview' i.id %}">Edit</a>
+      <a href="{% url 'deletereview' i.id %}">Delete</a>
+    </td>
+  </tr>
+
+{% endfor %}
+
+</table>
+
+</body>
+</html>
+
+
+{% endblock %}
